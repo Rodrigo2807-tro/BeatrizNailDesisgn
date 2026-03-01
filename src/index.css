@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: "Playfair Display", serif;
+
+  --color-nude-50: #fdf2f2;
+  --color-nude-100: #fce7e7;
+  --color-nude-200: #f9e4e4;
+  --color-nude-300: #f2caca;
+  --color-nude-400: #e8a5a5;
+  --color-nude-500: #d97d7d;
+  --color-nude-600: #c45a5a;
+  --color-nude-700: #a64444;
+  --color-nude-800: #8a3a3a;
+  --color-nude-900: #733434;
+
+  --color-rose-50: #fff5f7;
+  --color-rose-100: #ffeef2;
+  --color-rose-200: #ffdce5;
+  --color-rose-300: #ffbecf;
+  --color-rose-400: #ff8fab;
+  --color-rose-500: #f75f8a;
+  --color-rose-600: #e6396b;
+  --color-rose-700: #c22553;
+  --color-rose-800: #a12046;
+  --color-rose-900: #861f3e;
+
+  --color-marsala-50: #fdf6f6;
+  --color-marsala-100: #faebeb;
+  --color-marsala-200: #f4d2d2;
+  --color-marsala-300: #ecb1b1;
+  --color-marsala-400: #e27272;
+  --color-marsala-500: #955251;
+  --color-marsala-600: #7a4241;
+  --color-marsala-700: #633736;
+  --color-marsala-800: #523030;
+  --color-marsala-900: #452a2a;
+
+  --color-gold-50: #fefcf5;
+  --color-gold-100: #fdf8e6;
+  --color-gold-200: #f9edc3;
+  --color-gold-300: #f2db8d;
+  --color-gold-400: #e8c354;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b88e2b;
+  --color-gold-700: #966e24;
+  --color-gold-800: #7a5921;
+  --color-gold-900: #664a1e;
+
+  --color-lavender-50: #f9f8ff;
+  --color-lavender-100: #f2f0ff;
+  --color-lavender-200: #e7e4ff;
+  --color-lavender-300: #d3ccff;
+  --color-lavender-400: #b4a8ff;
+  --color-lavender-500: #927eff;
+  --color-lavender-600: #7d5fff;
+  --color-lavender-700: #6a46ff;
+  --color-lavender-800: #5839d6;
+  --color-lavender-900: #4a31b2;
+}
+
+body {
+  background-color: var(--color-nude-50);
+  color: var(--color-marsala-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose-100);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rose-200);
+}
+
+@utility premium-shadow {
+  box-shadow: 0 10px 30px -5px color-mix(in srgb, var(--color-marsala-500), transparent 80%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary {
+  @apply bg-rose-500 hover:bg-rose-600 text-white shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 rounded-2xl;
+}
+
+.btn-secondary {
+  @apply bg-white border-2 border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition-all duration-300 rounded-2xl active:scale-95;
+}
+
+.input-field {
+  @apply w-full px-5 py-4 rounded-2xl border-2 border-rose-200 bg-white text-marsala-900 font-medium transition-all duration-300 focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100 placeholder:text-rose-200 disabled:opacity-50 disabled:bg-nude-50 disabled:cursor-not-allowed;
+}
+
+.select-field {
+  @apply w-full px-5 py-4 rounded-2xl border-2 border-rose-200 bg-white text-marsala-900 font-medium transition-all duration-300 focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100 appearance-none cursor-pointer disabled:opacity-50 disabled:bg-nude-50;
+}
+
+.card-premium {
+  @apply bg-white rounded-[2.5rem] border-2 border-rose-100/50 shadow-sm premium-shadow p-8 transition-all duration-300 hover:shadow-xl hover:shadow-rose-100/20;
+}
+
+.label-premium {
+  @apply block text-xs font-bold text-rose-400 uppercase tracking-widest mb-2 ml-1;
+}
